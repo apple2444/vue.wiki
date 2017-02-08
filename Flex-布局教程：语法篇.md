@@ -1,4 +1,5 @@
 网页布局（layout）是CSS的一个重点应用。
+![](http://www.ruanyifeng.com/blogimg/asset/2015/bg2015071001.gif)
 
 布局的传统解决方案，基于盒状模型，依赖 display属性 + position属性 + float属性。它对于那些特殊布局非常不方便，比如，垂直居中就不容易实现。
 
@@ -10,24 +11,24 @@ Flex布局将成为未来布局的首选方案。本文介绍它的语法，下�
 Flex是Flexible Box的缩写，意为"弹性布局"，用来为盒状模型提供最大的灵活性。
 任何一个容器都可以指定为Flex布局。
 
-.box{
-  display: flex;
-}
+`.box{`
+  `display: flex;`
+`}`
 行内元素也可以使用Flex布局。
 
-.box{
-  display: inline-flex;
-}
+`.box{`
+  `display: inline-flex;`
+`}`
 Webkit内核的浏览器，必须加上-webkit前缀。
 
-.box{
-  display: -webkit-flex; /* Safari */
-  display: flex;
-}
+`.box{`
+  `display: -webkit-flex; /* Safari */`
+  `display: flex;`
+`}`
 注意，设为Flex布局以后，子元素的float、clear和vertical-align属性将失效。
 二、基本概念
 采用Flex布局的元素，称为Flex容器（flex container），简称"容器"。它的所有子元素自动成为容器成员，称为Flex项目（flex item），简称"项目"。
-
+![](http://www.ruanyifeng.com/blogimg/asset/2015/bg2015071004.png)
 容器默认存在两根轴：水平的主轴（main axis）和垂直的交叉轴（cross axis）。主轴的开始位置（与边框的交叉点）叫做main start，结束位置叫做main end；交叉轴的开始位置叫做cross start，结束位置叫做cross end。
 项目默认沿主轴排列。单个项目占据的主轴空间叫做main size，占据的交叉轴空间叫做cross size。
 三、容器的属性
@@ -145,24 +146,24 @@ flex-shrink属性定义了项目的缩小比例，默认为1，即如果空间�
 4.4 flex-basis属性
 flex-basis属性定义了在分配多余空间之前，项目占据的主轴空间（main size）。浏览器根据这个属性，计算主轴是否有多余空间。它的默认值为auto，即项目的本来大小。
 
-.item {
-  flex-basis: <length> | auto; /* default auto */
-}
+`.item {`
+  `flex-basis: <length> | auto; /* default auto */`
+`}`
 它可以设为跟width或height属性一样的值（比如350px），则项目将占据固定空间。
 4.5 flex属性
 flex属性是flex-grow, flex-shrink 和 flex-basis的简写，默认值为0 1 auto。后两个属性可选。
 
-.item {
-  flex: none | [ <'flex-grow'> <'flex-shrink'>? || <'flex-basis'> ]
-}
+`.item {`
+  `flex: none | [ <'flex-grow'> <'flex-shrink'>? || <'flex-basis'> ]`
+`}`
 该属性有两个快捷值：auto (1 1 auto) 和 none (0 0 auto)。
 建议优先使用这个属性，而不是单独写三个分离的属性，因为浏览器会推算相关值。
 4.6 align-self属性
 align-self属性允许单个项目有与其他项目不一样的对齐方式，可覆盖align-items属性。默认值为auto，表示继承父元素的align-items属性，如果没有父元素，则等同于stretch。
 
-.item {
-  align-self: auto | flex-start | flex-end | center | baseline | stretch;
-}
+`.item {`
+  `align-self: auto | flex-start | flex-end | center | baseline | stretch;`
+`}`
 
 该属性可能取6个值，除了auto，其他都与align-items属性完全一致。
 （完）
